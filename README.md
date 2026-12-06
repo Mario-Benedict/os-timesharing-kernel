@@ -99,9 +99,9 @@ Follow these exact settings when creating and installing your virtual machine (V
 When stepping through the Ubuntu Server installer screens, choose these options:
 
 1. **Language & Keyboard:** Choose English (or your preferred keyboard layout).
-2. **Choose the type of installation:** Select **`Ubuntu Server (minimized)`** *(recommended — it installs the exact same Ubuntu 26.04 Linux 7.0 kernel and Dracut stack as standard Ubuntu Server, while omitting unneeded documentation/userland extras to save disk space and speed up setup. Everything extra needed for kernel compilation, including `perl` for `make localmodconfig`, is installed automatically by `./scripts/setup_vm_deps.sh`; standard `Ubuntu Server` also works identically).*
+2. **Choose the type of installation:** Select **`Ubuntu Server (minimized)`** *(recommended - it installs the exact same Ubuntu 26.04 Linux 7.0 kernel and Dracut stack as standard Ubuntu Server, while omitting unneeded documentation/userland extras to save disk space and speed up setup. Everything extra needed for kernel compilation, including `perl` for `make localmodconfig`, is installed automatically by `./scripts/setup_vm_deps.sh`; standard `Ubuntu Server` also works identically).*
 3. **Network Configuration:** Wait until your virtual NIC obtains an IPv4 address via DHCP (leave Proxy blank unless required by your network).
-4. **Guided Storage Configuration (CRITICAL — Do Not Leave Default 50% LVM Allocation!):**
+4. **Guided Storage Configuration (CRITICAL - Do Not Leave Default 50% LVM Allocation!):**
    - Select **`Use an entire disk`** and keep **`Set up this disk as an LVM group`** checked.
    - **Important:** On the next **Storage Configuration** summary screen, Ubuntu Server's installer **only allocates ~50% of your disk** to `ubuntu-lv` (`/`) by default (e.g., ~19 GB on a 40 GB disk), leaving the remaining half unallocated! That causes `No space left on device` during kernel builds.
    - **Fix it right in the installer:**
@@ -134,7 +134,7 @@ df -h /
 
 ### 4. Bootstrap `git` (Minimized Install) & Install Build Dependencies
 
-Because **Ubuntu Server (minimized)** does not pre-install `git` or full `perl`, bootstrap `git` first to clone the repository, then run `./scripts/setup_vm_deps.sh` (which installs all missing minimized tools — including `perl` for `make localmodconfig`, `ca-certificates`, `file`, `patch`, `procps`, `nano`, `bzip2`, GCC 15, `dwarves`, `tmux`, and Ubuntu 26.04's matching `linux-source-7.0.0` package — without needing `sudo unminimize`):
+Because **Ubuntu Server (minimized)** does not pre-install `git` or full `perl`, bootstrap `git` first to clone the repository, then run `./scripts/setup_vm_deps.sh` (which installs all missing minimized tools including `perl` for `make localmodconfig`, `ca-certificates`, `file`, `patch`, `procps`, `nano`, `bzip2`, GCC 15, `dwarves`, `tmux`, and Ubuntu 26.04's matching `linux-source-7.0.0` package without needing `sudo unminimize`):
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git ca-certificates
@@ -295,8 +295,8 @@ make demo ARGS="-n 6 -q 100 -w 80"
 | `-q <base_quantum_ms>` | Base scheduling quantum in milliseconds | `10..2000` | `100` |
 | `-w <work_units>` | Calibrated CPU work units per worker (~25 ms CPU/unit) | `5..1000` | `80` |
 | `-p <profile>` | Priority distribution across workers | `balanced`, `skewed`, `equal` | `balanced` |
-| `-i` | Force interactive configuration menu | — | Auto when no flags |
-| `-h` | Display usage help | — | — |
+| `-i` | Force interactive configuration menu | - | Auto when no flags |
+| `-h` | Display usage help | - | - |
 
 ---
 
@@ -306,7 +306,7 @@ make demo ARGS="-n 6 -q 100 -w 80"
 
 ```text
 ========================================================================================
-  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler — Live Dashboard
+  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler - Live Dashboard
 ========================================================================================
   Kernel: 7.0.0-cfs-timeshare  |  Syscall: #500  |  Quantum: 100 ms  |  Elapsed: 4.85s
   Workers: 6 total (1 running, 4 waiting, 1 done)  |  Work Target: 80 units/proc

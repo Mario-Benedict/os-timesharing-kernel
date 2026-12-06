@@ -219,7 +219,7 @@ static void run_interactive_prompt(struct cfs_sim_config *cfg)
 	int i;
 
 	printf("\n================================================================================\n");
-	printf("  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler — Setup\n");
+	printf("  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler - Setup\n");
 	printf("================================================================================\n");
 	printf("  Press Enter at any prompt to accept the default value.\n\n");
 

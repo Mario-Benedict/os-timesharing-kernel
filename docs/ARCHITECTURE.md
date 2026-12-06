@@ -1,4 +1,4 @@
-# System Architecture — CFS-Inspired Virtual Runtime Time-Sharing Scheduler
+# System Architecture - CFS-Inspired Virtual Runtime Time-Sharing Scheduler
 
 This document details the end-to-end architecture, kernel-to-user-space boundary, virtual runtime (`vruntime`) mathematical model, concurrency invariants, and process lifecycle of the custom **Linux 7.0 (`x86_64`)** time-sharing scheduler targeting **Ubuntu Server 26.04 LTS ("Resolute Raccoon")**.
 
@@ -42,7 +42,7 @@ This document details the end-to-end architecture, kernel-to-user-space boundary
    =================================================================================
           |                  |                  |                  |
 +=========|==================|==================|==================|===================+
-|         |                  |   KERNEL SPACE (Linux 7.0 — Ubuntu 26.04 LTS)           |
+|         |                  |   KERNEL SPACE (Linux 7.0 - Ubuntu 26.04 LTS)           |
 |         |                  |                  |                  |                   |
 |  +--------------------------------------------------------------------------------+  |
 |  |  SYSCALL_DEFINE3(cfs_timeshare, user_procs, count, base_quantum_ms)            |  |
@@ -139,7 +139,7 @@ Consider 1 HIGH (`3121`), 1 NORMAL (`1024`), and 1 LOW (`335`) worker competing 
 
 | Tick | Dispatched Task | Weight | Weighted Slice | $\Delta\text{vruntime}$ | New `vruntime` | Expected Share | Actual Slice Share |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Init | **HIGH** | `3121` | `209 ms` | — | `0` | `69.7%` | — |
+| Init | **HIGH** | `3121` | `209 ms` | - | `0` | `69.7%` | - |
 | 1 | Preempt HIGH -> **NORMAL** | `1024` | `68 ms` | `+68` (HIGH) | HIGH=`68`, NORM=`0`, LOW=`0` | `22.9%` | `209 / 299 = 69.9%` |
 | 2 | Preempt NORMAL -> **LOW** | `335` | `22 ms` | `+68` (NORM) | HIGH=`68`, NORM=`68`, LOW=`0` | `7.5%` | `68 / 299 = 22.7%` |
 | 3 | Preempt LOW -> **HIGH** | `3121` | `209 ms` | `+67` (LOW) | HIGH=`68`, NORM=`68`, LOW=`67` | `69.7%` | `22 / 299 = 7.4%` |

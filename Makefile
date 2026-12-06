@@ -55,7 +55,7 @@ clean:
 	@echo "[OK] Cleaned build artifacts."
 
 help:
-	@echo "CFS-Inspired Time-Sharing Scheduler — Available Make Targets:"
+	@echo "CFS-Inspired Time-Sharing Scheduler - Available Make Targets:"
 	@echo "  make all             Build user-space simulator ($(TARGET))"
 	@echo "  make check           Run strict GCC warning checks and bash syntax checks"
 	@echo "  make demo [ARGS=...] Build and run the simulator (e.g. ARGS='-n 6 -q 100 -w 80')"

@@ -171,7 +171,7 @@ void cfs_ui_render_dashboard(const struct cfs_ui_ctx *ui,
 
 	printf("%s========================================================================================%s%s\n",
 	       c(ui, ANSI_BOLD ANSI_CYAN), c(ui, ANSI_RESET), eol);
-	printf("%s  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler — Live Dashboard%s%s\n",
+	printf("%s  CFS-Inspired Virtual Runtime (vruntime) Time-Sharing Scheduler - Live Dashboard%s%s\n",
 	       c(ui, ANSI_BOLD), c(ui, ANSI_RESET), eol);
 	printf("%s========================================================================================%s%s\n",
 	       c(ui, ANSI_BOLD ANSI_CYAN), c(ui, ANSI_RESET), eol);
@@ -279,7 +279,7 @@ void cfs_ui_render_summary(const struct cfs_ui_ctx *ui,
 		printf("%s  FINAL SIMULATION SUMMARY (ABORTED BY USER)%s\n",
 		       c(ui, ANSI_BOLD ANSI_B_RED), c(ui, ANSI_RESET));
 	} else {
-		printf("%s  FINAL CFS SCHEDULING REPORT — FAIRNESS VS. PRIORITY WEIGHTS%s\n",
+		printf("%s  FINAL CFS SCHEDULING REPORT - FAIRNESS VS. PRIORITY WEIGHTS%s\n",
 		       c(ui, ANSI_BOLD ANSI_B_GREEN), c(ui, ANSI_RESET));
 	}
 	printf("%s========================================================================================%s\n",

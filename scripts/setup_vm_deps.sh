@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0
 #
 # setup_vm_deps.sh - Install Ubuntu Server 26.04 LTS ("Resolute Raccoon")
-#                    — including Ubuntu Server (minimized) — build dependencies,
+#                    including Ubuntu Server (minimized) build dependencies,
 #                    native Linux 7.0 kernel source (`linux-source` ->
 #                    linux-source-7.0.0), GCC 15, Perl (for localmodconfig),
 #                    pahole, and tmux required for end-to-end compilation and
@@ -110,6 +110,6 @@ else
     fi
 fi
 
-printf '\nNext step — extract Ubuntu 26.04 Linux 7.0 source into your home directory:\n'
+printf '\nNext step - extract Ubuntu 26.04 Linux 7.0 source into your home directory:\n'
 printf '  cd ~ && tar -xjf /usr/src/linux-source-7.0.0.tar.bz2\n'
 printf '  ./scripts/patch_kernel.sh ~/linux-source-7.0.0\n'
